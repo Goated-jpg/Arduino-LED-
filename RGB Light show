@@ -1,0 +1,177 @@
+void setup()
+{
+  pinMode(11, OUTPUT);
+  pinMode(10, OUTPUT);
+  pinMode(9, OUTPUT);
+  pinMode(6, OUTPUT);
+  pinMode(5, OUTPUT);
+  pinMode(3, OUTPUT);
+}
+
+void fadeIn(int x){
+for (int i; i<255; i++){
+  analogWrite(x, i);
+  }
+}
+
+void fadeOut(int x){
+  for (int i = 0; i<255; i++){
+    analogWrite(x, 255-i);
+  }
+}
+
+void ON(int x){
+analogWrite(x, 255);
+}
+
+void allOn(int a, int b, int c, int d, int e, int f){
+  analogWrite(a, 255);
+  analogWrite(b, 255);
+  analogWrite(c, 255);
+  analogWrite(d, 255);
+  analogWrite(e, 255);
+  analogWrite(f, 255);
+}
+
+void allOff(int a, int b, int c, int d, int e, int f){
+  analogWrite(a, 0);
+  analogWrite(b, 0);
+  analogWrite(c, 0);
+  analogWrite(d, 0);
+  analogWrite(e, 0);
+  analogWrite(f, 0);
+}
+
+void blink(int x){
+  digitalWrite(x, HIGH);
+  delay(500); 
+  digitalWrite(x, LOW);
+  delay(200); 
+}
+
+void doubleBlink(int x){
+  digitalWrite(x, HIGH);
+  delay(200); 
+  digitalWrite(x, LOW);
+  delay(100);
+  digitalWrite(x, HIGH);
+  delay(200); 
+  digitalWrite(x, LOW);
+  delay(100);
+}
+
+void onDouble(int x, int y){
+  digitalWrite(x, HIGH);
+  digitalWrite(y, HIGH);
+  delay(1000); 
+}
+
+void offDouble(int x, int y){
+  digitalWrite(x, LOW);
+  digitalWrite(y, LOW);
+  delay(100); 
+}
+
+void loop()
+  
+{
+  //11
+  blink(11);
+  
+  
+  //10
+  blink(10);
+  
+  
+  //9
+  blink(9);
+  
+  
+  //6
+  blink(6);
+  
+  
+  //5
+  blink(5);
+  
+  
+  //3
+  blink(3);
+  delay(1000);
+  
+  
+  
+  //all on
+  allOn(11, 10, 9, 6, 5, 3);
+  delay(1000);
+  
+  
+  //all off
+  allOff(11, 10, 9, 6, 5, 3);
+  delay(1000);
+  
+  
+  //led 6
+  fadeIn(6);
+  delay(50);
+  fadeOut(6);
+  
+  //led 10
+  fadeIn(10);
+  delay(50);
+  fadeOut(10);
+  
+  //led 3
+  fadeIn(3);
+  delay(50);
+  fadeOut(3);
+  
+  //led 11
+  fadeIn(11);
+  delay(50);
+  fadeOut(11);
+  
+  //led 5
+  fadeIn(5);
+  delay(50);
+  fadeOut(5);
+  
+  //led 9
+  fadeIn(9);
+  delay(50);
+  fadeOut(9);
+  delay(100);
+  
+  //11&3
+  onDouble(11, 3);
+  onDouble(10, 5);
+  onDouble(9, 6); 
+  delay(1000);
+  
+  offDouble(9, 6);
+  offDouble(10, 5);
+  offDouble(11, 3);
+  delay(1000);
+  
+  doubleBlink(3);
+  doubleBlink(5);
+  doubleBlink(6);
+  doubleBlink(9);
+  doubleBlink(10);
+  doubleBlink(11);
+  doubleBlink(10);
+  doubleBlink(9);
+  doubleBlink(6);
+  doubleBlink(5);
+  doubleBlink(3);
+  delay(1000);
+  
+  allOn(11, 10, 9, 6, 5, 3);
+  delay(1000);
+  
+  offDouble(11, 3);
+  offDouble(10, 5);
+  offDouble(9, 6);
+  delay(100000); 
+  
+}
